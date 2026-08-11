@@ -5,5 +5,5 @@ When deployed, it stores data for longer than Home Assistant's 10 day default, w
 This will be used in future work for training ML models.
 
 # Contents
-- [Home](Home.md) (you are here)
-- [API](API.md)
+- [Home](Home) (you are here)
+- [API](API)
