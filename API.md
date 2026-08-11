@@ -60,7 +60,8 @@ This is used for development purposes.
                 ```json
                 {
                     "is_unlocked": true,
-                    "newest_entry_time": "2026-01-01T12:00:00",
+                    "newest_entry_time": "2026-03-01T12:00:00",
+                    "oldest_entry_time": "2026-01-01T12:00:00",
                     "entry_count": 123
                 }
                 ```
