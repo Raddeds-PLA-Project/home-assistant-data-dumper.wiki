@@ -11,4 +11,5 @@ This will be used in future work for training ML models.
 
 # Contents
 - [Home](Home) (you are here)
+- [Installation](Installation)
 - [API](API)
