@@ -17,7 +17,10 @@
 - Once installed, you can develop the app using VSCode's Remote SSH feature.
 
 ### Dev container (for local development)
-> [!warning] This method has bugs and may not be as reliable as cloning from source.
+
+> [!WARNING]
+> This method has bugs and may not be as reliable as cloning from source.
+
 - Dependencies: Docker, Python, Git
 - Clone this repo to your system with `git clone --recursive https://github.com/Raddeds-PLA-Project/home-assistant-data-dumper`
 - Open it with Visual Studio Code
