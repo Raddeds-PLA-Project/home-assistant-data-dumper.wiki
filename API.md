@@ -53,6 +53,7 @@ This is used for development purposes.
     - `/api/export`
         - `/api/export/sqlite`
             - Downloads the raw SQLite database file as an attachment named `radded_data_dumper.sqlite3`.
+            - Equivalent to pressing "Export Data" in the frontend.
 
     - `/api/db`
         - `/api/db/info`
@@ -66,6 +67,11 @@ This is used for development purposes.
                 }
                 ```
 
+    - `/api/run`
+        - `/api/run/collection`
+            - Runs an immediate data collection task.
+            - Equivalent to pressing "Run data collection" in the frontend.
+
     - `/api/versions`
         - Returns application and database versions (JSON):
             ```json
@@ -74,18 +80,3 @@ This is used for development purposes.
                 "db_version": "1"
             }
             ```
-
-## Test Routes
-These routes may be added and removed as development progresses.
-
-- `/task/<data>`
-    - App route used for testing: creates a `TestTask` with the provided `<data>` as the title and adds it to the `TaskWorker`. Returns a plain text acknowledgement.
-
-- `/schedule/<time>/<name>`
-    - App route used for testing the scheduler: creates a `ScheduleEntry` with `queue_time` parsed via `datetime.fromisoformat(<time>)` and a `TestTask` titled `<name>`, then adds the entry to the `TaskScheduler`. Returns a plain text acknowledgement.
-
-- `/logtest/<timestart>/<timeend>`
-    - App route that proxies to the Home Assistant API logbook retrieval via `HomeAssistantAPI.retrieve_log(end_time=<timeend>, start_time=<timestart>)`. Dates are expected in ISO format; returns the JSON logbook returned by Home Assistant.
-
-- `/forcedata`
-    - App route that forces an immediate data collection task: enqueues a `DataCollectionTask` (uses the configured `EntityHistoryDatabase` and `HomeAssistantAPI`) on the `TaskWorker`. Returns a plain text acknowledgement.
