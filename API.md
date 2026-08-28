@@ -72,11 +72,30 @@ This is used for development purposes.
             - Runs an immediate data collection task.
             - Equivalent to pressing "Run data collection" in the frontend.
 
-    - `/api/versions`
-        - Returns application and database versions (JSON):
+    - `/api/info`
+        - `/api/info/version`
+            - Returns application and database versions (JSON):
             ```json
             {
                 "app_version": "1",
                 "db_version": "1"
             }
+        - `/api/info/entities`
+            - Returns the list of entities in the Home Assistant instance, in the form described below.
+            - Note that `icon` will always be an `mdi` icon, and `entity_picture` is a URL to an image.
+                - Both of these fields are optional.
+            ```json
+            [
+                {
+                    "entity_id": "sensor.cool_sensor",
+                    "friendly_name": "A very cool sensor",
+                    "icon": "mdi:optional_icon",
+                    "entity_picture": "A URL to a cool picture (optional)"
+                },
+                ...
+            ]
             ```
+        - `/api/info/entity_picture?icon=`
+            - Returns the picture (file) that matches the `entity_picture` field from the above `/api/info/entities` API call.
+            - The `icon` field is the picture to retrieve
+            - If the icon is not valid, the request will 404.
